@@ -1,0 +1,34 @@
+name: Maintain API map
+on:
+  schedule:
+    - cron: '47 14 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['**.py']
+permissions:
+  contents: write
+concurrency: callmap
+jobs:
+  docs:
+    if: github.ref == 'refs/heads/main' && github.repository_owner == 'Sandeep2229'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Sandeep2229/CallMap
+          ref: bc77d468ef8c0facff1e2248b67b434912d4f942
+          path: .callmap-tool
+          persist-credentials: false
+      - name: Check tool and refresh documentation
+        run: |
+          (cd .callmap-tool && python3 -m unittest -v)
+          python3 -I .callmap-tool/callmap.py . --write
+          git add -- API_MAP.md
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'docs: synchronize Python call signatures' -- API_MAP.md
+          git push
