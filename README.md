@@ -28,3 +28,10 @@ python -m uvicorn app:app
 Ingest once per fresh dataset. Open http://127.0.0.1:8000/ and try the question above. Run `python eval.py` separately to write `eval_results.json`. Both interactive queries and evaluation can incur provider costs.
 
 [Browse the Python API](API_MAP.md)
+
+## Architecture at a glance
+
+```mermaid
+flowchart TD
+    A["Retrieve decision evidence"] --> B["Optionally expand graph paths"] --> C["Generate an answer with sources"]
+```
