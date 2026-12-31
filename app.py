@@ -1,7 +1,7 @@
 """Lineage API. Run: uvicorn app:app --reload --port 8000   then open http://localhost:8000
 Works with OPENAI_API_KEY or ANTHROPIC_API_KEY in .env (Anthropic preferred if both).
 """
-import asyncio, json, os, re
+import asyncio, json, os
 from pathlib import Path
 import httpx
 from dotenv import load_dotenv
@@ -10,6 +10,8 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from hydra_db import HydraDB
 from hydra_db.helpers import build_string
+from json_utils import parse_json
+from json_utils import parse_json
 
 load_dotenv()
 client = HydraDB(token=os.environ["HYDRA_DB_API_KEY"])
@@ -37,13 +39,6 @@ def llm(system: str, user: str) -> str:
         r.raise_for_status()
         return r.json()["choices"][0]["message"]["content"]
     return ""
-
-def parse_json(text: str):
-    m = re.search(r"\{.*\}", text, re.S)
-    try:
-        return json.loads(m.group(0)) if m else None
-    except Exception:
-        return None
 
 # ---------- HydraDB ----------
 def f(o, k, d=""):
@@ -147,3 +142,4 @@ def doc(doc_id: str):
 @app.get("/")
 def index():
     return FileResponse("index.html")
+
