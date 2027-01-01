@@ -17,7 +17,6 @@
 - `hydra(q, graph)`
 - `index()`
 - `llm(system, user)`
-- `parse_json(text)`
 - `paths_of(res)`
 
 ## [build_graph.py](./build_graph.py)
@@ -31,3 +30,7 @@
 ## [ingest.py](./ingest.py)
 
 - `meta_from(text)`
+
+## [json_utils.py](./json_utils.py)
+
+- `parse_json(text)`
